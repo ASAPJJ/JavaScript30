@@ -28,15 +28,36 @@
     // Some and Every Checks
     // Array.prototype.some() // is at least one person 19 or older?
     // Array.prototype.every() // is everyone 19 or older?
+    const nineteenOrOlder =  people.some((ppl)=>{
+      const thisYear = 2026
+      const ages = thisYear- ppl.year
+      return ages>=19;
+    })
+
+      const everybodyNineteenOrOlder =  people.every((ppl)=>{
+      const thisYear = 2026
+      const ages = thisYear- ppl.year
+      return ages>=19;
+    })
+ 
 
     // Array.prototype.find()
     // Find is like filter, but instead returns just the one you are looking for
     // find the comment with the ID of 823423
+    const findMy = comments.find((comment)=>
+      comment.id === 823423
+    )
+    console.log(findMy);
 
     // Array.prototype.findIndex()
     // Find the comment with this ID
     // delete the comment with the ID of 823423
+      const findMyIndex = comments.findIndex((comment)=>
+      comment.id === 999
+    )
 
+    console.log(comments.splice(findMyIndex, 1))
+    console.log(comments)
   </script>
 </body>
 </html>
