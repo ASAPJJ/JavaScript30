@@ -38,17 +38,35 @@
     
     // Array.prototype.filter()
     // 1. Filter the list of inventors for those who were born in the 1500's
+    const bornIn1500 = inventors.filter(inv => inv.year>=1500 && inv.year<=1599);
+    console.log(bornIn1500)
 
     // Array.prototype.map()
     // 2. Give us an array of the inventors first and last names
+    const fullnamesInv = inventors.map(inv => (
+      `${inv.first} ${inv.last}`
+    ))
+    console.log(fullnamesInv);
 
     // Array.prototype.sort()
     // 3. Sort the inventors by birthdate, oldest to youngest
+    const invSorterd = inventors.sort((a,b) =>a.year - b.year);
+    console.log(invSorterd);
 
     // Array.prototype.reduce()
     // 4. How many years did all the inventors live all together?
+    const togetherAlive = inventors.reduce((acum, inv) => {
+      const yearsLived = inv.passed - inv.year;
+      return acum + yearsLived
+    },0)
+    console.log(togetherAlive)
 
     // 5. Sort the inventors by years lived
+      const invYearsLived = inventors.sort((a,b) =>{
+      const yearsLivedA = a.passed - a.year
+      const yearsLivedB = b.passed - b.year
+      return yearsLivedA - yearsLivedB});
+      console.log(invYearsLived);
 
     // 6. create a list of Boulevards in Paris that contain 'de' anywhere in the name
     // https://en.wikipedia.org/wiki/Category:Boulevards_in_Paris
@@ -56,11 +74,27 @@
 
     // 7. sort Exercise
     // Sort the people alphabetically by last name
+    const alphaLastname = people.sort((a,b)=>{
+      const apellidoA = a.split(", ")[0];
+      const apellidoB = b.split(", ")[0];
+
+      return apellidoA.localeCompare(apellidoB)
+    })
+    console.log(alphaLastname);
+
 
     // 8. Reduce Exercise
     // Sum up the instances of each of these
     const data = ['car', 'car', 'truck', 'truck', 'bike', 'walk', 'car', 'van', 'bike', 'walk', 'car', 'van', 'car', 'truck' ];
-
+    const cantOfVehicles = data.reduce((acum, vehicle)=>{
+      if(acum[vehicle]){
+        acum[vehicle]++
+      }else{
+        acum[vehicle] = 1
+      }
+      return acum;
+    }, {})
+    console.log(cantOfVehicles)
   </script>
 </body>
 </html>
